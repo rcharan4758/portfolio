@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Raghu Pagidimarri — Senior Software Engineer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #080b12;
+    --surface: #0e1420;
+    --card: #111827;
+    --border: #1e2d40;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --dim: #94a3b8;
+    --primary: #3b82f6;
+    --accent: #06b6d4;
+    --gold: #f59e0b;
+    --success: #10b981;
+    --glow: rgba(59,130,246,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(8,11,18,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: 20%; right: 10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+  .hero-name {
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-name span { color: var(--primary); }
+  .hero-title {
+    font-size: 20px; font-weight: 400; color: var(--dim);
+    margin-bottom: 24px;
+  }
+  .hero-summary {
+    font-size: 16px; color: var(--muted); max-width: 580px;
+    line-height: 1.8; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    padding: 12px 28px; background: var(--primary); color: #fff;
+    border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: opacity 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    padding: 12px 28px; background: transparent; color: var(--dim);
+    border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s;
+    font-family: inherit;
+  }
+  .btn-outline:hover { border-color: var(--dim); color: var(--text); }
+  .hero-contacts { display: flex; gap: 20px; flex-wrap: wrap; }
+  .contact-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--text); }
+  .contact-icon { font-size: 16px; }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+  }
+  .stats-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 0; }
+  .stat-item { flex: 1; text-align: center; padding: 0 24px; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 36px; font-weight: 700; color: var(--primary); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── Section ── */
+  section { padding: 80px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 48px; }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: 32px; font-weight: 700; letter-spacing: -0.01em; }
+
+  /* ── Skills ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--primary); }
+  .skill-category {
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 4px 10px; background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 20px; font-size: 12px; color: var(--dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Experience ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 32px; padding: 40px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:first-child { padding-top: 0; }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-meta { padding-top: 4px; }
+  .exp-company { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .exp-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  .exp-location { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .exp-body {}
+  .exp-role { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .exp-bullets li {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 14px; color: var(--dim); line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '→'; color: var(--primary); font-size: 12px;
+    margin-top: 3px; flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── Projects ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none; display: block;
+  }
+  .project-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .project-icon { font-size: 28px; margin-bottom: 14px; }
+  .project-name { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    padding: 3px 8px; background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 4px; font-size: 11px; color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .project-link { font-size: 12px; color: var(--primary); margin-top: 12px; display: block; }
+
+  /* ── Education ── */
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .edu-degree { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .edu-school { font-size: 14px; color: var(--dim); margin-bottom: 8px; }
+  .edu-detail { font-size: 13px; color: var(--muted); }
+  .edu-gpa {
+    text-align: right;
+  }
+  .gpa-num { font-size: 48px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .gpa-label { font-size: 12px; color: var(--muted); }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.2s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.3s; opacity: 0; }
+  .fade-up-4 { animation-delay: 0.4s; opacity: 0; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 20px 40px; }
+    section { padding: 60px 20px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .edu-card { flex-direction: column; gap: 20px; text-align: center; }
+    .edu-gpa { text-align: center; }
+    .stats-inner { flex-direction: column; gap: 24px; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+    .stat-item:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">raghu.dev</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="mailto:algoexpertraghu@gmail.com">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-up fade-up-1">Senior Software Engineer</div>
+    <h1 class="hero-name fade-up fade-up-2">Raghu<br/><span>Pagidimarri</span></h1>
+    <p class="hero-title fade-up fade-up-3">Building scalable systems · Cloud-native architecture · Java & AWS</p>
+    <p class="hero-summary fade-up fade-up-4">
+      Senior Software Engineer with expertise in leading high-performing teams, driving cloud-native adoption, and delivering scalable enterprise solutions. Currently at Gartner building event-driven microservices on AWS.
+    </p>
+    <div class="hero-actions fade-up fade-up-4">
+      <a href="mailto:algoexpertraghu@gmail.com" class="btn-primary">Get in touch</a>
+      <a href="https://linkedin.com/in/pagidima" target="_blank" class="btn-outline">LinkedIn →</a>
+      <a href="https://github.com/rcharan4758" target="_blank" class="btn-outline">GitHub →</a>
+    </div>
+    <div class="hero-contacts fade-up fade-up-4">
+      <a href="tel:5187769212" class="contact-item"><span class="contact-icon">📱</span>(518) 776-9212</a>
+      <a href="mailto:algoexpertraghu@gmail.com" class="contact-item"><span class="contact-icon">✉️</span>algoexpertraghu@gmail.com</a>
+      <span class="contact-item"><span class="contact-icon">📍</span>Arlington, VA</span>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.0</div>
+      <div class="stat-label">MS GPA</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Apps Shipped</div>
+    </div>
+  </div>
+</div>
+
+<!-- Skills -->
+<section id="skills" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Technical Skills</div>
+      <h2 class="section-title">Tools & Technologies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-category">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Frameworks</div>
+        <div class="skill-tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring MVC</span>
+          <span class="tag">React</span>
+          <span class="tag">Vite</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Cloud / AWS</div>
+        <div class="skill-tags">
+          <span class="tag">Lambda</span>
+          <span class="tag">SQS</span>
+          <span class="tag">SNS</span>
+          <span class="tag">S3</span>
+          <span class="tag">EC2</span>
+          <span class="tag">EKS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Databases</div>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">ElasticSearch</span>
+          <span class="tag">OpenSearch</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">Architecture</div>
+        <div class="skill-tags">
+          <span class="tag">Microservices</span>
+          <span class="tag">Event-driven</span>
+          <span class="tag">Cloud-native</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-category">DevOps & Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Jenkins</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Git</span>
+          <span class="tag">Agile</span>
+          <span class="tag">Scrum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Career History</div>
+      <h2 class="section-title">Professional Experience</h2>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Gartner</div>
+          <div class="exp-period">Feb 2023 – Present</div>
+          <div class="exp-location">Remote</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Senior Software Engineer</div>
+          <ul class="exp-bullets">
+            <li>Led architectural design and delivery of a cloud-native microservices platform, driving adoption of next-generation patterns across the organization</li>
+            <li>Served as technical expert, resolving complex system design challenges and owning outcomes end-to-end with limited oversight</li>
+            <li>Defined and enforced engineering standards, reducing production incidents by standardizing quality gates and establishing coding conventions</li>
+            <li>Executed strategic data migration from legacy Siebel infrastructure to a modern OpenSearch-based platform, eliminating technical debt with zero data loss</li>
+            <li>Championed IT governance and security compliance, leading remediation of critical CVE vulnerabilities across the platform</li>
+            <li>Mentored engineers on architectural best practices, cloud-native design, and Agile delivery</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Morgan Stanley</div>
+          <div class="exp-period">Sep 2022 – Feb 2023</div>
+          <div class="exp-location">New York, NY (Remote)</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Senior Software Engineer</div>
+          <ul class="exp-bullets">
+            <li>Developed Java/Spring Boot backend services on AWS for trading and client data workflows, ensuring strict SLA and compliance requirements</li>
+            <li>Implemented CI/CD pipelines using Jenkins, enabling seamless deployment and delivery of high-quality software</li>
+            <li>Collaborated with cross-functional teams following Agile/Scrum to drive project delivery</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Optimoz</div>
+          <div class="exp-period">Oct 2021 – Aug 2022</div>
+          <div class="exp-location">Remote</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Senior Software Engineer</div>
+          <ul class="exp-bullets">
+            <li>Designed and developed cloud-native microservices on AWS Lambda, SQS, and S3, leveraging MongoDB and ElasticSearch for NoSQL data modeling</li>
+            <li>Implemented Jenkins CI/CD pipelines, ensuring automated testing, deployment, and delivery</li>
+            <li>Collaborated with teams to drive project delivery and minimize client impact</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">WiseDesign</div>
+          <div class="exp-period">Jan 2017 – Oct 2021</div>
+          <div class="exp-location">Remote</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Software Engineer</div>
+          <ul class="exp-bullets">
+            <li>Developed full-stack enterprise applications using Java/J2EE, Spring MVC, and Hibernate</li>
+            <li>Mentored junior engineers, providing guidance on best practices and design patterns</li>
+            <li>Collaborated with teams to drive project delivery and resolve service delivery problems</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company">Amazon</div>
+          <div class="exp-period">Jan 2015 – Dec 2015</div>
+          <div class="exp-location">Seattle, WA</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Software Development Engineer</div>
+          <ul class="exp-bullets">
+            <li>Developed backend services using Java and AWS (EC2, S3, SQS) for high-scale e-commerce systems</li>
+            <li>Participated in code reviews, design reviews, and on-call rotations ensuring seamless service delivery</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Side Projects</div>
+      <h2 class="section-title">Apps I've Built</h2>
+    </div>
+    <div class="projects-grid">
+      <a href="https://resume-match-six-sigma.vercel.app" target="_blank" class="project-card">
+        <div class="project-icon">📄</div>
+        <div class="project-name">ResumeMatch</div>
+        <div class="project-desc">AI-powered resume builder that tailors your resume to every job description in seconds. Stripe payments, Clerk auth.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Groq AI</span>
+          <span class="project-tag">Supabase</span>
+          <span class="project-tag">Stripe</span>
+        </div>
+        <span class="project-link">resume-match-six-sigma.vercel.app →</span>
+      </a>
+      <a href="https://streampulse-self.vercel.app" target="_blank" class="project-card">
+        <div class="project-icon">⚡</div>
+        <div class="project-name">StreamPulse</div>
+        <div class="project-desc">Real-time event analytics platform. Connect Stripe, webhooks, e-commerce data. Live dashboard with AI anomaly detection.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Supabase Realtime</span>
+          <span class="project-tag">Recharts</span>
+        </div>
+        <span class="project-link">streampulse-self.vercel.app →</span>
+      </a>
+      <a href="https://executive-morning-brief.vercel.app" target="_blank" class="project-card">
+        <div class="project-icon">☀️</div>
+        <div class="project-name">Morning Brief</div>
+        <div class="project-desc">AI executive intelligence. Reads your Gmail, syncs Google Calendar, tracks industry news. Daily briefing at 6am with read-aloud.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Google OAuth</span>
+          <span class="project-tag">Groq AI</span>
+        </div>
+        <span class="project-link">executive-morning-brief.vercel.app →</span>
+      </a>
+      <a href="https://vice-kings.vercel.app" target="_blank" class="project-card">
+        <div class="project-icon">👑</div>
+        <div class="project-name">Vice Kings</div>
+        <div class="project-desc">Browser-based top-down crime game. Canvas rendering, 6 weapons, cop AI, helicopters, wave system. Published to Microsoft Store.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Canvas API</span>
+          <span class="project-tag">PWA</span>
+        </div>
+        <span class="project-link">vice-kings.vercel.app →</span>
+      </a>
+      <a href="https://pdftools-tau.vercel.app" target="_blank" class="project-card">
+        <div class="project-icon">🔧</div>
+        <div class="project-name">PDF Pro Tools</div>
+        <div class="project-desc">8 PDF tools in the browser. Merge, split, compress, rotate, watermark. Files never leave your device. $29.99 lifetime on Microsoft Store.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">pdf-lib</span>
+          <span class="project-tag">Clerk</span>
+        </div>
+        <span class="project-link">pdftools-tau.vercel.app →</span>
+      </a>
+      <a href="https://github.com/rcharan4758" target="_blank" class="project-card">
+        <div class="project-icon">➕</div>
+        <div class="project-name">More on GitHub</div>
+        <div class="project-desc">Browse all projects, source code, and contributions on GitHub.</div>
+        <div class="project-tags">
+          <span class="project-tag">github.com/rcharan4758</span>
+        </div>
+        <span class="project-link">View GitHub →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Master of Science, Computer Science</div>
+        <div class="edu-school">The College of Saint Rose · Albany, NY · 2017</div>
+        <div class="edu-detail">Graduate studies in algorithms, distributed systems, and software engineering.</div>
+      </div>
+      <div class="edu-gpa">
+        <div class="gpa-num">4.0</div>
+        <div class="gpa-label">GPA / 4.0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Raghu Pagidimarri</div>
+    <div class="footer-links">
+      <a href="mailto:algoexpertraghu@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/pagidima" target="_blank">LinkedIn</a>
+      <a href="https://github.com/rcharan4758" target="_blank">GitHub</a>
+      <a href="tel:5187769212">(518) 776-9212</a>
+    </div>
+    <div class="footer-copy">© 2025 Raghu Pagidimarri · Senior Software Engineer · Arlington, VA</div>
+  </div>
+</footer>
+
+</body>
+</html>
