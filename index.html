@@ -207,6 +207,9 @@
     border-radius: 4px; font-size: 11px; color: var(--accent);
     font-family: 'JetBrains Mono', monospace;
   }
+  .project-card.featured { grid-column: 1 / -1; border-color: rgba(59,130,246,0.45); background: linear-gradient(135deg, #111827, #0e1a2e); }
+  .project-card.featured .project-desc { max-width: 760px; }
+  .badge { display:inline-block; font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(245,158,11,.35); border-radius:4px; padding:2px 7px; margin-left:8px; vertical-align:middle; }
   .project-link { font-size: 12px; color: var(--primary); margin-top: 12px; display: block; }
 
   /* ── Education ── */
@@ -498,6 +501,20 @@
       <h2 class="section-title">Apps I've Built</h2>
     </div>
     <div class="projects-grid">
+      <a href="https://llmlab-drab.vercel.app" target="_blank" class="project-card featured">
+        <div class="project-icon">🧪</div>
+        <div class="project-name">llmlab <span class="badge">Featured</span></div>
+        <div class="project-desc">Production-style LLM systems lab with a live demo: access-controlled enterprise RAG (try the same question as Employee vs HR), graph RAG for multi-hop questions, an eval harness with LLM-as-judge and human calibration, a self-healing gateway you can break on purpose, and a multi-agent research assistant. 67 automated tests. The demo runs on an offline stand-in model; the repo documents what is and is not verified.</div>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">FastAPI</span>
+          <span class="project-tag">RAG</span>
+          <span class="project-tag">Evals</span>
+          <span class="project-tag">LLMOps</span>
+          <span class="project-tag">Knowledge Graph</span>
+        </div>
+        <span class="project-link">Live demo: llmlab-drab.vercel.app →  ·  Source: github.com/rcharan4758/llmlab</span>
+      </a>
       <a href="https://resume-match-six-sigma.vercel.app" target="_blank" class="project-card">
         <div class="project-icon">📄</div>
         <div class="project-name">ResumeMatch</div>
